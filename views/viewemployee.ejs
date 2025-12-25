@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript" src="ajax.js"></script>
+</head>
+<body>
+    <%- include("home.ejs") %>
+    <div class="container bg-dark mt-5 p-5">
+         <div class="form-group">
+          <select id="did"name="deptid" class="form-control" onchange="getEmployeeByDeptId()" >
+         <option value="0">Choose Dept</option>
+        <%
+           deptList.forEach((deptData,index)=>{
+          %>
+          <option value="<%=deptData.deptid%>"><%=deptData.deptname%></option>  
+        <%   
+        });
+        %>
+       </select>
+       <table class="table bg-white">
+         <thead >
+            <tr>
+                <th>NAME</th><th>EMAIL</th><th>CONTACT</th> <th>PHOTO</th><th>DEPT</th>
+            </tr>
+         </thead>
+         <tbody id="tblBody">
+           
+         </tbody>
+       </table> 
+       
+     </div>
+   
+    </div>
+</body>
+</html>

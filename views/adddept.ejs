@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include("home.ejs") %>
+    <br><br>
+    <form name="frm"action="/adddept" method="post">
+    <div class="container bg-dark p-5">
+        <div class="form-group"> 
+    <input type="text" class="form-control controlller" name="name" value="" placeholder="Enter department name"/>
+
+     </div>
+      <div class="form-group"> 
+    <input type="submit" class="btn btn-primary controlller form-control" name="s" value="Add new dept"/>
+
+     </div>
+     <%
+      if(msg.length!=0)
+       {
+
+       %>
+      
+     <div class="alert alert-success" role="alert">
+     <%=msg%>
+     </div>
+      <%
+       }
+       %>
+       </form>
+    </div>
+</body>
+</html>

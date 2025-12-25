@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript" src="ajax.js"></script>
+</head>
+<body>
+    <%- include("home.ejs")%>
+    <div class="container mt-5 bg-dark p-5">
+       <form action="/saveemp" name="frm" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <input type="text" name="name" value="" class="form-control" placeholder="Enter Name"/>
+    </div>
+
+        <div class="form-group">
+         
+        <input type="text"id="uemail" name="email" value="" class="form-control" placeholder="Enter Email" onblur="checkEmailExistance(this.value)"/>
+        <label class="text-white"id="labelMsg"></label>
+        </div>
+        <div class="form-group">
+        <input type="text" name="contact" value="" class="form-control" placeholder="Enter Contact"/>
+        </div>
+        <div class="form-group">
+        <input type="text" name="sal" value="" class="form-control" placeholder="Enter Salary"/>
+        </div>
+        <div class="form-group">
+      
+        <input type="file" name="photo" value="" class="form-control" />
+       
+        </div>
+     <div class="form-group">
+       <select name="deptid" class="form-control" >
+        <option value="">Choose Dept</option>
+        <%
+           deptList.forEach((deptData,index)=>{
+          %>
+          <option value="<%=deptData.deptid%>"><%=deptData.deptname%></option>  
+        <%   
+        });      
+        %>
+       </select> 
+     </div>
+
+      <div class="form-group">
+      
+        <input type="submit" name="s" value="Add new Employee" class="form-control" />
+       
+      </div>
+       <%
+      if(msg.length!=0)
+       {
+
+       %>
+      
+     <div class="alert alert-success" role="alert">
+     <%=msg%>
+     </div>
+      <%
+       }
+       %>
+
+     </form>
+          
+    </div>
+
+    
+</body>
+</html>

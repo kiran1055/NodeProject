@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript" src="ajax.js"></script>
+</head>
+<body>
+    <%- include("home.ejs");%>
+    <br><br>
+    <div class="container p-5 bg-dark">
+        <div class="form-group">
+            <input type="text" name="name" value="" class="form-control" onkeyup="searchDept(this.value)"/>
+        </div>
+    <table class="table text-active table-bordered table-striped table-hover table-danger  p-5">
+        <tr>
+            <th class="text-danger">SR NO</th>
+            <th class="text-danger">DEPT NAME</th>
+            <th class="text-danger">DELETE</th>
+            <th class="text-danger">UPDATE</th>
+        </tr>
+        <tbody id="tblBody">
+        <%
+         deptList.forEach((row,index)=>{
+            %>
+            <tr class="text-danger">
+                <td ><%=index+1%></td>
+                <td><%=row.deptname%></td>
+                <td><a class="text-dark" href="/deldept?did=<%=row.deptid%>">DELETE</a></td>
+                <td><a class="text-muted" href="/upddept?dn=<%=row.deptname %>&did=<%=row.deptid%>">UPDATE</a></td>
+            </tr>
+            <%
+         });
+        
+        %>
+        </tbody>
+    </table>
+</div>
+
+
+
+</body>
+</html>
